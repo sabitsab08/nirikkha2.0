@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Nirikkha - Roles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="CSS/admin-style.css" rel="stylesheet">
+  <link href="CSS/add-student.css" rel="stylesheet">
+  <style>
+    a.nav-item, a.bn-item { text-decoration: none; display: flex; }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="tb-btn tb-btn-ham" id="ham" onclick="toggleSidebar()"><span class="ms">menu</span></button>
+      <div class="logo-mark"><span class="ms">school</span></div>
+      <span class="logo-name">Nirikkha</span>
+    </div>
+    <div class="topbar-center">
+      <div class="search-wrap"><span class="ms">search</span><input type="text" placeholder="Search..."/></div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()"><span class="ms" id="theme-ic">dark_mode</span></button>
+      <div class="avatar"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/></div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sb-avatar"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/></div>
+      <div><div class="sb-name">Admin</div><div class="sb-role">System Administrator</div></div>
+    </div>
+    <div class="nav-section">Main</div>
+    <a class="nav-item" href="admin.html"><span class="ms">dashboard</span>Dashboard</a>
+    <div class="nav-section nav-section-gap">Management</div>
+    <a class="nav-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="nav-item active" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="nav-item" href="add-student.html"><span class="ms">group_add</span>Add student</a>
+    <a class="nav-item" href="add-teacher.html"><span class="ms">person_add</span>Add teacher</a>
+    <div class="nav-spacer"></div>
+    <div class="sidebar-footer">
+      <a class="nav-item" href="support.html"><span class="ms">help_outline</span>Support</a>
+      <button class="nav-item logout"><span class="ms">logout</span>Logout</button>
+    </div>
+  </aside>
+
+  <div class="layout">
+    <main class="main">
+      <div class="main-wrapper" style="max-width:1100px;margin:0 auto;padding:1.5rem 0;">
+
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;">
+          <div>
+            <h1 class="section-title">🔐 Roles & Permissions</h1>
+            <p style="color:var(--on-surface-variant);margin-top:.25rem;">Define user roles and control access levels across the system.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal()">
+            <span class="material-symbols-outlined" style="font-size:.875rem">add</span>New Role
+          </button>
+        </div>
+
+        <div class="roles-grid" id="roles-grid"></div>
+
+        <div class="page-footer" style="margin-top:2rem;">Developed by <strong>নিপাতনে সিদ্ধ Softwares</strong></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <a class="bn-item" href="admin.html"><span class="ms">dashboard</span>Home</a>
+    <a class="bn-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="bn-item active" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="bn-item" href="add-student.html"><span class="ms">group_add</span>Students</a>
+    <a class="bn-item" href="add-teacher.html"><span class="ms">person_add</span>Teachers</a>
+  </nav>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title">New Role</span>
+        <button class="icon-btn" onclick="closeModal()"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="modal-form">
+        <label><span class="lbl">Role Name <span class="req-star">*</span></span>
+          <input id="m-role-name" placeholder="e.g. Class Teacher"></label>
+        <div>
+          <span class="lbl" style="font-size:11px;font-weight:600;color:var(--on-surface-variant);display:block;margin-bottom:6px">Permissions</span>
+          <div class="perm-checkboxes" id="perm-checkboxes"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" type="button" onclick="saveRole()">
+            <span id="modal-save-text">Save Role</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/roles.js"></script>
+</body>
+</html>

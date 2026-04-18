@@ -1,2 +1,2 @@
-# nirikkha2.0
+# Nirikkha
 Result Management System

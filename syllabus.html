@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Nirikkha - Syllabus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="CSS/admin-style.css" rel="stylesheet">
+  <link href="CSS/add-student.css" rel="stylesheet">
+  <style>
+    a.nav-item, a.bn-item { text-decoration: none; display: flex; }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="tb-btn tb-btn-ham" id="ham" onclick="toggleSidebar()"><span class="ms">menu</span></button>
+      <div class="logo-mark"><span class="ms">school</span></div>
+      <span class="logo-name">Nirikkha</span>
+    </div>
+    <div class="topbar-center">
+      <div class="search-wrap"><span class="ms">search</span><input type="text" placeholder="Search..."/></div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()"><span class="ms" id="theme-ic">dark_mode</span></button>
+      <div class="avatar"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/></div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sb-avatar"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/></div>
+      <div><div class="sb-name">Admin</div><div class="sb-role">System Administrator</div></div>
+    </div>
+    <div class="nav-section">Main</div>
+    <a class="nav-item" href="admin.html"><span class="ms">dashboard</span>Dashboard</a>
+    <div class="nav-section nav-section-gap">Management</div>
+    <a class="nav-item active" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="nav-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="nav-item" href="add-student.html"><span class="ms">group_add</span>Add student</a>
+    <a class="nav-item" href="add-teacher.html"><span class="ms">person_add</span>Add teacher</a>
+    <div class="nav-spacer"></div>
+    <div class="sidebar-footer">
+      <a class="nav-item" href="support.html"><span class="ms">help_outline</span>Support</a>
+      <button class="nav-item logout"><span class="ms">logout</span>Logout</button>
+    </div>
+  </aside>
+
+  <div class="layout">
+    <main class="main">
+      <div class="main-wrapper" style="max-width:1100px;margin:0 auto;padding:1.5rem 0;">
+
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;">
+          <div>
+            <h1 class="section-title">📚 Syllabus</h1>
+            <p style="color:var(--on-surface-variant);margin-top:.25rem;">Manage curriculum for each class and subject.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal()">
+            <span class="material-symbols-outlined" style="font-size:.875rem">add</span>Add Syllabus
+          </button>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-panel-body" style="padding:1.25rem;">
+
+            <div class="filter-bar">
+              <select class="filter-select" id="filter-class" onchange="filterTable()">
+                <option value="">All Classes</option>
+                <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+                <option>Class 9</option><option>Class 10</option>
+              </select>
+              <select class="filter-select" id="filter-status" onchange="filterTable()">
+                <option value="">All Status</option>
+                <option>Active</option><option>Draft</option><option>Archived</option>
+              </select>
+              <input type="text" id="filter-search" class="filter-select" placeholder="Search subject..." oninput="filterTable()" style="min-width:160px;">
+            </div>
+
+            <div class="syllabus-table-wrap">
+              <table id="syllabus-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Subject</th>
+                    <th>Class</th>
+                    <th>Teacher</th>
+                    <th>Chapters</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="syllabus-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="empty-state" class="hidden" style="text-align:center;padding:2rem;color:var(--on-surface-variant);">
+              <span class="material-symbols-outlined" style="font-size:2.5rem;display:block;margin-bottom:.5rem;">search_off</span>
+              No syllabus entries found.
+            </div>
+
+          </div>
+        </div>
+
+        <div class="page-footer">Developed by <strong>নিপাতনে সিদ্ধ Softwares</strong></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <a class="bn-item" href="admin.html"><span class="ms">dashboard</span>Home</a>
+    <a class="bn-item active" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="bn-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="bn-item" href="add-student.html"><span class="ms">group_add</span>Students</a>
+    <a class="bn-item" href="add-teacher.html"><span class="ms">person_add</span>Teachers</a>
+  </nav>
+
+  <!-- ADD/EDIT MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title">Add Syllabus</span>
+        <button class="icon-btn" onclick="closeModal()"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="modal-form">
+        <label><span>Subject <span class="req-star">*</span></span>
+          <input id="m-subject" placeholder="e.g. Mathematics"></label>
+        <label><span>Class <span class="req-star">*</span></span>
+          <select id="m-class">
+            <option value="">Select Class</option>
+            <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
+          </select></label>
+        <label><span>Assigned Teacher <span class="req-star">*</span></span>
+          <input id="m-teacher" placeholder="e.g. Mr. Karim"></label>
+        <label><span>Number of Chapters</span>
+          <input id="m-chapters" type="number" min="1" placeholder="e.g. 12"></label>
+        <label><span>Status</span>
+          <select id="m-status">
+            <option value="Active">Active</option>
+            <option value="Draft">Draft</option>
+            <option value="Archived">Archived</option>
+          </select></label>
+        <label><span>Description <span style="font-weight:400;color:var(--on-surface-variant)">(optional)</span></span>
+          <textarea id="m-desc" placeholder="Brief overview of this syllabus..."></textarea></label>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" type="button" onclick="saveSyllabus()">
+            <span id="modal-save-text">Save</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/syllabus.js"></script>
+</body>
+</html>

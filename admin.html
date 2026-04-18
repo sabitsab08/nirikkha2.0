@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nirikkha — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="CSS/admin-style.css"/>
+  <style>
+    .nav-item, .menu-tile { text-decoration: none; }
+    .bn-item { text-decoration: none; }
+    a.nav-item, a.menu-tile, a.bn-item { display: flex; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="tb-btn tb-btn-ham" id="ham" onclick="toggleSidebar()">
+        <span class="ms">menu</span>
+      </button>
+      <div class="logo-mark"><span class="ms">school</span></div>
+      <span class="logo-name">Nirikkha</span>
+    </div>
+    <div class="topbar-center">
+      <div class="search-wrap">
+        <span class="ms">search</span>
+        <input type="text" placeholder="Search..."/>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">
+        <span class="ms" id="theme-ic">dark_mode</span>
+      </button>
+      <div class="avatar">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/>
+      </div>
+    </div>
+  </header>
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sb-avatar">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/>
+      </div>
+      <div>
+        <div class="sb-name">Admin</div>
+        <div class="sb-role">System Administrator</div>
+      </div>
+    </div>
+    <div class="nav-section">Main</div>
+    <a class="nav-item active" href="admin.html"><span class="ms">dashboard</span>Dashboard</a>
+    <div class="nav-section nav-section-gap">Management</div>
+    <a class="nav-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="nav-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="nav-item" href="add-student.html"><span class="ms">group_add</span>Add student</a>
+    <a class="nav-item" href="add-teacher.html"><span class="ms">person_add</span>Add teacher</a>
+    <div class="nav-spacer"></div>
+    <div class="sidebar-footer">
+      <a class="nav-item" href="support.html"><span class="ms">help_outline</span>Support</a>
+      <button class="nav-item logout"><span class="ms">logout</span>Logout</button>
+    </div>
+  </aside>
+  <div class="layout">
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <div class="greeting">Welcome back, Admin</div>
+          <div class="date-str" id="datestr"></div>
+        </div>
+        <div class="role-badge">
+          <span class="ms">admin_panel_settings</span>
+          <span>Admin panel</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-tile">
+          <div class="stat-icon icon-blue"><span class="ms">group</span></div>
+          <div><div class="stat-val">1,248</div><div class="stat-lbl">Students</div></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon icon-yellow"><span class="ms">badge</span></div>
+          <div><div class="stat-val">84</div><div class="stat-lbl">Teachers</div></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon icon-green"><span class="ms">menu_book</span></div>
+          <div><div class="stat-val">36</div><div class="stat-lbl">Syllabuses</div></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon icon-purple"><span class="ms">security</span></div>
+          <div><div class="stat-val">5</div><div class="stat-lbl">User roles</div></div>
+        </div>
+      </div>
+      <div class="section-lbl">Manage</div>
+      <div class="menu-grid">
+        <a class="menu-tile" href="syllabus.html">
+          <div class="tile-icon icon-green"><span class="ms">menu_book</span></div>
+          <div><div class="tile-name">Syllabus</div><div class="tile-sub">Manage curriculum</div></div>
+        </a>
+        <a class="menu-tile" href="roles.html">
+          <div class="tile-icon icon-purple"><span class="ms">manage_accounts</span></div>
+          <div><div class="tile-name">Roles</div><div class="tile-sub">Set permissions</div></div>
+        </a>
+        <a class="menu-tile" href="add-student.html">
+          <div class="tile-icon icon-blue"><span class="ms">group_add</span></div>
+          <div><div class="tile-name">Add student</div><div class="tile-sub">Enroll students</div></div>
+        </a>
+        <a class="menu-tile" href="add-teacher.html">
+          <div class="tile-icon icon-yellow"><span class="ms">person_add</span></div>
+          <div><div class="tile-name">Add teacher</div><div class="tile-sub">Register faculty</div></div>
+        </a>
+      </div>
+      <div class="page-footer">Developed by <strong>নিপাতনে সিদ্ধ Softwares</strong></div>
+    </main>
+  </div>
+  <nav class="bottom-nav">
+    <a class="bn-item active" href="admin.html"><span class="ms">dashboard</span>Home</a>
+    <a class="bn-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="bn-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="bn-item" href="add-student.html"><span class="ms">group_add</span>Students</a>
+    <a class="bn-item" href="add-teacher.html"><span class="ms">person_add</span>Teachers</a>
+  </nav>
+  <script src="js/shared.js"></script>
+</body>
+</html>

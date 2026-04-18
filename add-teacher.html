@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Nirikkha - Add Teacher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="CSS/admin-style.css" rel="stylesheet">
+  <link href="CSS/add-student.css" rel="stylesheet">
+  <style>
+    a.nav-item, a.bn-item { text-decoration: none; display: flex; }
+    a.menu-tile { text-decoration: none; display: flex; }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="tb-btn tb-btn-ham" id="ham" onclick="toggleSidebar()">
+        <span class="ms">menu</span>
+      </button>
+      <div class="logo-mark"><span class="ms">school</span></div>
+      <span class="logo-name">Nirikkha</span>
+    </div>
+    <div class="topbar-center">
+      <div class="search-wrap">
+        <span class="ms">search</span>
+        <input type="text" placeholder="Search..."/>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">
+        <span class="ms" id="theme-ic">dark_mode</span>
+      </button>
+      <div class="avatar">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/>
+      </div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sb-avatar">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/>
+      </div>
+      <div>
+        <div class="sb-name">Admin</div>
+        <div class="sb-role">System Administrator</div>
+      </div>
+    </div>
+    <div class="nav-section">Main</div>
+    <a class="nav-item" href="admin.html"><span class="ms">dashboard</span>Dashboard</a>
+    <div class="nav-section nav-section-gap">Management</div>
+    <a class="nav-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="nav-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="nav-item" href="add-student.html"><span class="ms">group_add</span>Add student</a>
+    <a class="nav-item active" href="add-teacher.html"><span class="ms">person_add</span>Add teacher</a>
+    <div class="nav-spacer"></div>
+    <div class="sidebar-footer">
+      <a class="nav-item" href="support.html"><span class="ms">help_outline</span>Support</a>
+      <button class="nav-item logout"><span class="ms">logout</span>Logout</button>
+    </div>
+  </aside>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+    <main class="main">
+      <div class="main-wrapper" style="max-width:1100px;margin:0 auto;padding:1.5rem 0;">
+
+        <div class="section-header">
+          <h1 class="section-title">🏫 Add New Teacher</h1>
+          <p style="color:var(--on-surface-variant);margin-top:.25rem;">Register faculty members individually or via bulk CSV upload.</p>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-panel-header">
+            <div class="form-panel-icon" style="background:#fffbeb;">
+              <span class="material-symbols-outlined" style="color:#d97706;">person_add</span>
+            </div>
+            <div>
+              <h3 style="font-size:1.25rem;font-weight:700;color:var(--on-surface)">Teacher Registration</h3>
+              <p style="font-size:.75rem;color:var(--on-surface-variant)">Register new teacher profile & login credentials</p>
+            </div>
+          </div>
+
+          <div class="form-panel-body">
+
+            <!-- BULK CSV -->
+            <div class="bulk-card">
+              <div class="bulk-card-header">
+                <div>
+                  <h4 style="font-size:.875rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:.5rem">
+                    <span class="material-symbols-outlined">upload_file</span>Bulk Registration via CSV
+                  </h4>
+                  <p style="font-size:11px;color:var(--on-surface-variant)">Import multiple teacher records at once.</p>
+                </div>
+                <a href="#" id="download-csv-template" style="display:flex;align-items:center;gap:.25rem;color:var(--primary);font-weight:700;font-size:11px;text-decoration:none">
+                  <span class="material-symbols-outlined" style="font-size:.75rem">download</span>Download CSV Template
+                </a>
+              </div>
+              <div class="bulk-card-grid">
+                <div>
+                  <div class="upload-area" id="csv-upload-area">
+                    <input class="hidden" id="csv-upload-input" type="file" accept=".csv">
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer">
+                      <span class="material-symbols-outlined upload-area-icon">cloud_upload</span>
+                      <p style="font-size:11px;font-weight:600;color:var(--on-surface)">Upload CSV File</p>
+                      <p style="font-size:9px;color:var(--on-surface-variant);margin-top:.125rem">Drag & drop or click to browse</p>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <button class="btn btn-primary" id="process-csv-btn" style="width:100%;height:2.5rem;font-size:.75rem">
+                    <span class="material-symbols-outlined" style="font-size:.875rem">sync</span>Upload and Process
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="or-divider">
+              <div class="or-divider-line"><div></div></div>
+              <div class="or-divider-text"><span>Or Add Manually</span></div>
+            </div>
+
+            <!-- MANUAL FORM -->
+            <div class="manual-form-wrap">
+              <div class="manual-form-header">
+                <h4 style="font-size:.875rem;font-weight:700;color:var(--on-surface)">Manual Registration</h4>
+                <p style="font-size:10px;color:#ef4444;font-style:italic">* Required fields</p>
+              </div>
+
+              <form id="add-teacher-form" novalidate class="manual-form-grid">
+
+                <!-- Left Column -->
+                <div class="form-col">
+                  <label>
+                    <span>Full Name <span class="req-star">*</span></span>
+                    <input id="teacher-name" placeholder="e.g. Dr. Anika Rahman" type="text">
+                    <span class="field-error" id="err-teacher-name">Full name is required.</span>
+                  </label>
+
+                  <label>
+                    <span>Email Address <span class="req-star">*</span></span>
+                    <input id="teacher-email" placeholder="a.rahman@school.edu" type="email">
+                    <span class="field-error" id="err-teacher-email">Valid email is required.</span>
+                  </label>
+
+                  <label>
+                    <span>Teacher ID <span class="req-star">*</span></span>
+                    <input id="teacher-id" placeholder="TCH001" type="text">
+                    <span class="field-error" id="err-teacher-id">Teacher ID is required.</span>
+                  </label>
+
+                  <label>
+                    <span>Gender <span class="req-star">*</span></span>
+                    <select id="teacher-gender">
+                      <option value="">Select Gender</option>
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Other</option>
+                    </select>
+                    <span class="field-error" id="err-teacher-gender">Please select a gender.</span>
+                  </label>
+
+                  <label>
+                    <span>Password <span class="req-star">*</span></span>
+                    <div class="pw-wrap">
+                      <input id="teacher-password" placeholder="Set login password" type="password">
+                      <button type="button" class="pw-toggle" onclick="togglePassword('teacher-password',this)" tabindex="-1">
+                        <span class="material-symbols-outlined" style="font-size:18px">visibility</span>
+                      </button>
+                    </div>
+                    <span class="field-error" id="err-teacher-password">Password is required.</span>
+                  </label>
+                </div>
+
+                <!-- Right Column -->
+                <div class="form-col">
+                  <label>
+                    <span>Department <span class="req-star">*</span></span>
+                    <select id="teacher-dept">
+                      <option value="">Select Department</option>
+                      <option>Mathematics</option>
+                      <option>Science</option>
+                      <option>English</option>
+                      <option>Bengali</option>
+                      <option>Social Studies</option>
+                      <option>ICT</option>
+                      <option>Arts</option>
+                      <option>Physical Education</option>
+                    </select>
+                    <span class="field-error" id="err-teacher-dept">Please select a department.</span>
+                  </label>
+
+                  <label>
+                    <span>Designation <span class="req-star">*</span></span>
+                    <select id="teacher-designation">
+                      <option value="">Select Designation</option>
+                      <option>Assistant Teacher</option>
+                      <option>Senior Teacher</option>
+                      <option>Head of Department</option>
+                      <option>Vice Principal</option>
+                      <option>Principal</option>
+                    </select>
+                    <span class="field-error" id="err-teacher-designation">Please select a designation.</span>
+                  </label>
+
+                  <label>
+                    <span>Phone Number <span class="opt-badge">Optional</span></span>
+                    <input id="teacher-phone" placeholder="+880 1XXX-XXXXXX" type="tel">
+                  </label>
+
+                  <label>
+                    <span>Joining Date <span class="opt-badge">Optional</span></span>
+                    <input id="teacher-joining" type="date">
+                  </label>
+
+                  <label>
+                    <span>Confirm Password <span class="req-star">*</span></span>
+                    <div class="pw-wrap">
+                      <input id="teacher-confirm-password" placeholder="Re-enter password" type="password">
+                      <button type="button" class="pw-toggle" onclick="togglePassword('teacher-confirm-password',this)" tabindex="-1">
+                        <span class="material-symbols-outlined" style="font-size:18px">visibility</span>
+                      </button>
+                    </div>
+                    <span class="field-error" id="err-teacher-confirm-password">Passwords do not match.</span>
+                  </label>
+
+                  <label>
+                    <span>Profile Photo <span class="opt-badge">Optional</span></span>
+                    <input class="hidden" id="teacher-photo" type="file" accept="image/*">
+                    <button type="button" class="photo-btn" onclick="document.getElementById('teacher-photo').click()">
+                      <span class="material-symbols-outlined" style="font-size:.875rem">photo_camera</span>
+                      <span>Choose Photo</span>
+                    </button>
+                    <div id="teacher-photo-name" class="photo-name"></div>
+                  </label>
+                </div>
+
+                <div class="form-action-row">
+                  <button type="button" onclick="resetTeacherForm()" class="btn btn-secondary">
+                    <span class="material-symbols-outlined" style="font-size:.875rem">refresh</span>Reset
+                  </button>
+                  <button class="btn btn-primary" id="submit-btn" type="submit">
+                    <span id="submit-spinner" class="hidden spinner"></span>
+                    <span id="submit-text">Register Teacher</span>
+                  </button>
+                </div>
+
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="page-footer">Developed by <strong>নিপাতনে সিদ্ধ Softwares</strong></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a class="bn-item" href="admin.html"><span class="ms">dashboard</span>Home</a>
+    <a class="bn-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="bn-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="bn-item" href="add-student.html"><span class="ms">group_add</span>Students</a>
+    <a class="bn-item active" href="add-teacher.html"><span class="ms">person_add</span>Teachers</a>
+  </nav>
+
+  <script src="js/shared.js"></script>
+  <script src="js/add-teacher.js"></script>
+</body>
+</html>

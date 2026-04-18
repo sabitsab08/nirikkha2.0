@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Nirikkha - Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="CSS/admin-style.css" rel="stylesheet">
+  <link href="CSS/add-student.css" rel="stylesheet">
+  <style>
+    a.nav-item, a.bn-item { text-decoration: none; display: flex; }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="tb-btn tb-btn-ham" id="ham" onclick="toggleSidebar()"><span class="ms">menu</span></button>
+      <div class="logo-mark"><span class="ms">school</span></div>
+      <span class="logo-name">Nirikkha</span>
+    </div>
+    <div class="topbar-center">
+      <div class="search-wrap"><span class="ms">search</span><input type="text" placeholder="Search..."/></div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()"><span class="ms" id="theme-ic">dark_mode</span></button>
+      <div class="avatar"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/></div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sb-avatar"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvx9xYpV0dFFOzsPh3b9l5c4bmDkvXqbiL22O14pZNDSEgBpZG8Z5JaGe2fRxUMphBIINcikgjRcjo5orhWwuRw3NIVTDXZkYXTLKj5iVlulNM-UcJEwIoU4IjKUfWZ7rw41sTHOHNuXRTzacZWpoxcWkZQ2egHcrpaTQ0Hm8PsSLKNQVuFYzSKdg6GoVI_w4OG97vnZgvLY90J9-iGwK9Rs0kU2NiDC8D9Ig3bB6f_OtFbXmuT08fkLLBgEJYZgGMobbq9KaJG40" alt="Admin"/></div>
+      <div><div class="sb-name">Admin</div><div class="sb-role">System Administrator</div></div>
+    </div>
+    <div class="nav-section">Main</div>
+    <a class="nav-item" href="admin.html"><span class="ms">dashboard</span>Dashboard</a>
+    <div class="nav-section nav-section-gap">Management</div>
+    <a class="nav-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="nav-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="nav-item" href="add-student.html"><span class="ms">group_add</span>Add student</a>
+    <a class="nav-item" href="add-teacher.html"><span class="ms">person_add</span>Add teacher</a>
+    <div class="nav-spacer"></div>
+    <div class="sidebar-footer">
+      <a class="nav-item active" href="support.html"><span class="ms">help_outline</span>Support</a>
+      <button class="nav-item logout"><span class="ms">logout</span>Logout</button>
+    </div>
+  </aside>
+
+  <div class="layout">
+    <main class="main">
+      <div class="main-wrapper" style="max-width:860px;margin:0 auto;padding:1.5rem 0;">
+
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <h1 class="section-title">🛟 Support Center</h1>
+          <p style="color:var(--on-surface-variant);margin-top:.25rem;">Get help, browse FAQs, or contact the development team.</p>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card" onclick="showToast('Email support coming soon','info')">
+            <div class="support-card-icon icon-blue"><span class="material-symbols-outlined">mail</span></div>
+            <div class="support-card-title">Email Support</div>
+            <div class="support-card-desc">Send us a message and we'll get back within 24 hours.</div>
+          </div>
+          <div class="support-card" onclick="showToast('Documentation opening soon','info')">
+            <div class="support-card-icon icon-green"><span class="material-symbols-outlined">menu_book</span></div>
+            <div class="support-card-title">Documentation</div>
+            <div class="support-card-desc">Step-by-step guides for all Nirikkha features.</div>
+          </div>
+          <div class="support-card" onclick="showToast('GitHub repo link coming soon','info')">
+            <div class="support-card-icon icon-purple"><span class="material-symbols-outlined">code</span></div>
+            <div class="support-card-title">GitHub</div>
+            <div class="support-card-desc">Report bugs or contribute to the project.</div>
+          </div>
+          <div class="support-card" onclick="showToast('Community forum coming soon','info')">
+            <div class="support-card-icon icon-yellow"><span class="material-symbols-outlined">forum</span></div>
+            <div class="support-card-title">Community</div>
+            <div class="support-card-desc">Join the community forum and discuss with others.</div>
+          </div>
+        </div>
+
+        <div class="section-lbl" style="margin-bottom:1rem;">Frequently Asked Questions</div>
+
+        <div id="faq-list"></div>
+
+        <div class="page-footer" style="margin-top:2rem;">Developed by <strong>নিপাতনে সিদ্ধ Softwares</strong></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <a class="bn-item" href="admin.html"><span class="ms">dashboard</span>Home</a>
+    <a class="bn-item" href="syllabus.html"><span class="ms">menu_book</span>Syllabus</a>
+    <a class="bn-item" href="roles.html"><span class="ms">manage_accounts</span>Roles</a>
+    <a class="bn-item" href="add-student.html"><span class="ms">group_add</span>Students</a>
+    <a class="bn-item" href="add-teacher.html"><span class="ms">person_add</span>Teachers</a>
+  </nav>
+
+  <script src="js/shared.js"></script>
+  <script>
+    const faqs = [
+      { q: 'How do I enroll a student?', a: 'Go to "Add Student" from the sidebar or dashboard. Fill in the student details manually or use the bulk CSV upload feature to enroll multiple students at once.' },
+      { q: 'How do I create a new user role?', a: 'Navigate to the Roles page and click "New Role". Enter a name and select the permissions you want to assign to that role.' },
+      { q: 'Can I export student data?', a: 'Export functionality depends on your assigned role. If you have the "Export Data" permission, you will find export options in the relevant sections.' },
+      { q: 'How do I add a syllabus for a class?', a: 'Go to the Syllabus page and click "Add Syllabus". Choose the class, subject, and assign a teacher. You can set the status as Active, Draft, or Archived.' },
+      { q: 'How is the dark mode saved?', a: 'Your theme preference (light/dark) is saved in your browser\'s local storage and will persist across page refreshes and navigation.' },
+      { q: 'Who developed Nirikkha?', a: 'Nirikkha was developed by নিপাতনে সিদ্ধ Softwares. For inquiries, please use the email support option above.' },
+    ];
+
+    const list = document.getElementById('faq-list');
+    faqs.forEach((f, i) => {
+      list.innerHTML += `
+        <div class="faq-item" id="faq-${i}">
+          <div class="faq-q" onclick="toggleFaq(${i})">
+            <span>${f.q}</span>
+            <span class="material-symbols-outlined faq-arrow" style="font-size:18px;color:var(--on-surface-variant)">expand_more</span>
+          </div>
+          <div class="faq-a">${f.a}</div>
+        </div>`;
+    });
+
+    function toggleFaq(i) {
+      document.getElementById('faq-' + i).classList.toggle('open');
+    }
+
+    function showToast(msg, type) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = `toast ${type}`;
+      const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+      t.innerHTML = `<span class="material-symbols-outlined">${icon}</span><span>${msg}</span>`;
+      c.appendChild(t);
+      setTimeout(() => { t.style.animation = 'slideOut 0.3s ease'; setTimeout(() => t.remove(), 300); }, 3000);
+    }
+  </script>
+</body>
+</html>
